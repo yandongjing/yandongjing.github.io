@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yandong Jing’s doctoral research with Novelis at EPFL, linking rolling and annealing models for automotive aluminium sheet with high recycled content.">
+  <title>From cold rolling to recrystallization — Yandong Jing</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="visitor.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to research</a>
+  <header class="site-header shell">
+    <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">yj.</span><span>Yandong Jing</span></a>
+    <nav aria-label="Primary">
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+  <main class="shell inner-page case-page" id="main">
+    <p class="eyebrow">EPFL doctoral research with Novelis · 2022–2026</p>
+    <h1 class="page-title">From cold rolling to recrystallization</h1>
+    <p class="case-intro">At EPFL, I worked with Novelis to study AA6014 automotive aluminium sheet with high recycled content. I built a workflow that follows the sheet through cold rolling, reconstructs its deformed grain structure and predicts which grains grow during annealing.</p>
+    <a class="text-link" href="https://doi.org/10.5075/epfl-thesis-11916">Read the doctoral thesis at EPFL</a>
+
+    <section class="case-section" aria-labelledby="starting-sheet">
+      <div>
+        <h2 id="starting-sheet">Inside the starting sheet</h2>
+        <p>As an aluminium sheet passes between two rolls, its grains flatten and their crystal lattices rotate. To establish our starting point, we mapped the grains in the hot-rolled sheet using electron backscatter diffraction (EBSD). We sampled orientations from the centre of the sheet to initialise the rolling model.</p>
+      </div>
+      <figure class="case-figure">
+        <a href="assets/hot-band-figure.webp" aria-label="Open the hot-band orientation map at full resolution"><img src="assets/hot-band-figure.webp" width="1654" height="917" alt="AA6014 cross-section, a magnified map of its grains, and pole figures for the measured and sampled crystal orientations."></a>
+        <figcaption>The colours in the two maps encode crystal orientation relative to the sheet normal. The black box in the first marks the area enlarged in the second. The pole figures at right compare the measured texture with the model input. <a href="https://doi.org/10.1016/j.matdes.2026.115635">Jing et al., Fig. 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="rolling-model">
+      <div>
+        <h2 id="rolling-model">Tracking grains as the sheet thins</h2>
+        <p>We used EBSD at three rolling strains to test two predictions of texture, the distribution of crystal orientations in the sheet. The mean-field model (GF-VPSC) lets a grain fragment as it deforms. The full-field model (VPFFT) resolves deformation on a spatial grid.</p>
+        <p>The mean-field calculation captured the development of the main rolling orientations up to 90% thickness reduction. In this comparison it used 0.14% of the full-field model’s computation time.</p>
+        <a class="text-link" href="https://doi.org/10.1016/j.matdes.2026.115635">Read the Materials &amp; Design paper</a>
+      </div>
+      <figure class="case-figure">
+        <a href="assets/pole-comparison.webp" aria-label="Open the experimental and simulated pole figures at full resolution"><img src="assets/pole-comparison.webp" width="1660" height="1388" loading="lazy" alt="Nine pole figures comparing experimental measurements with GF-VPSC and VPFFT predictions at three rolling strains."></a>
+        <figcaption>Read down a column to compare the experiment, GF-VPSC and VPFFT at the same strain. Read across a row to follow the changing texture as rolling proceeds. <a href="https://doi.org/10.1016/j.matdes.2026.115635">Jing et al., Fig. 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="annealing">
+      <div><h2 id="annealing">What grows during annealing?</h2></div>
+      <div>
+        <p>I quantified how particles affect local strain and crystal orientation in the rolled material. We found that the effect on orientation was concentrated mainly within the first two layers of subgrains around a particle.</p>
+        <a class="text-link" href="https://doi.org/10.1016/j.matchar.2026.117389">Read the Materials Characterization paper</a>
+        <p>In our preprint, we start from a measured orientation map and model how subgrains compete for space during heating. Their stored energy, boundary curvature and the drag from particles help explain why grains with the Cube orientation grow preferentially in this alloy.</p>
+        <a class="text-link" href="https://doi.org/10.2139/ssrn.7674244">Read the 2026 recrystallization preprint</a>
+        <p>I tested the annealing predictions against salt-bath experiments, comparing how fast recrystallization proceeded, the resulting grain sizes and the fraction of grains with the Cube orientation. I delivered the modelling code to Novelis.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <span>Yandong Jing</span>
+    <div><a href="index.html">Research</a> <a href="publications.html">All publications</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Porous filling can improve heat transfer in a liquid-cooled channel, but it also makes the coolant harder to pump. For a numerical heat-transfer course, I used Fluent to compare 98 ways of arranging the filling.">
+  <title>Cooling a microchannel with porous media — Yandong Jing</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="courses.css">
+  <script defer src="../visitor.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to research note</a>
+  <header class="site-header shell">
+    <a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">yj.</span><span>Yandong Jing</span></a>
+    <nav aria-label="Primary"><a href="../index.html" aria-current="page">Research</a><a href="../publications.html">Publications</a><a href="../profile.html">Profile</a></nav>
+  </header>
+  <main class="shell inner-page case-page course-note" id="main">
+    <p class="eyebrow">Numerical Heat Transfer · March–May 2020</p>
+    <h1 class="page-title">Cooling a microchannel with porous media</h1>
+    <p class="case-intro">Porous filling can improve heat transfer in a liquid-cooled channel, but it also makes the coolant harder to pump. For a numerical heat-transfer course, I used Fluent to compare 98 ways of arranging the filling.</p>
+    <a class="text-link" href="../research-notes.html">All research notes</a>
+    <section class="case-section" aria-labelledby="methods">
+      <div>
+        <h2 id="methods">What the simulations compared</h2>
+        <p>I varied a set of ten geometries that included layers, segments and inclined passages. Filling a region with 100 μm particles (A), 50 μm particles (B), or leaving it open to water (W), and reversing the flow in selected cases, produced the 98 configurations.</p>
+        <p>I modelled steady laminar water flow in a 20 mm long, 2 mm high channel. The inlet temperature was 300 K, the heated wall received 500 W/m², and the porous material had a porosity of 0.5. Simulated Reynolds numbers ranged from 0.1 to 50.</p>
+      </div>
+      <figure class="case-figure">
+        <a href="../assets/notes/porous-microchannels/inclined-channel-figures.webp"><img src="../assets/notes/porous-microchannels/inclined-channel-figures.webp" width="1610" height="1041" alt="Plots of Nusselt number, pressure loss and performance, with colour maps comparing velocity, pressure and temperature in inclined channels."></a>
+        <figcaption>Report figures 3-4 and 3-5. The plots compare the inclined configurations. Each group of contour maps below compares velocity, pressure and temperature from top to bottom. The complete report page is reproduced in the results section.</figcaption>
+      </figure>
+    </section>
+    <section class="case-section" aria-labelledby="results">
+      <h2 id="results">Balancing heat transfer and pumping losses</h2>
+      <div>
+        <p>I compared the Nusselt number, a measure of convective heat transfer, with the pressure drop between inlet and outlet. The performance index PN divides the relative increase in Nusselt number by the relative increase in pressure drop. Both ratios refer to the same reference case, configuration 2 with the WWBB filling sequence.</p>
+        <p>Of the configurations tested, the best value occurred in the unlayered inclined channel, configuration 4, with the AWA arrangement at Re = 0.1. The reported Nusselt number was 3.984 and the pressure drop was 0.112 Pa. The large PN value of approximately 5417 is specific to that baseline and flow condition.</p>
+        <p>Smaller particles generally raised pressure loss. Changing the placement of the filling or dividing it into layers could improve heat transfer or make outlet temperature more uniform. Steeper inclines reduced the sharp inlet pressure loss in some cases but could also weaken heat transfer near the outlet. Within a given design, pressure drop rose with Reynolds number and the Nusselt number generally rose too.</p>
+      </div>
+    </section>
+    <section class="course-archive" aria-labelledby="source">
+      <h2 id="source">Original course report</h2>
+      <p>The full 15-page Chinese report includes an English abstract, the governing equations, mesh and boundary conditions, geometry definitions, plots and references. Open any page to read the fine print at its original resolution.</p>
+      <details>
+        <summary>Abstract, model and numerical method <span>1–5</span></summary>
+        <div class="course-pages">
+          <figure id="page-1">
+            <a href="../assets/notes/porous-microchannels/01.jpg" aria-labelledby="caption-1"><img src="../assets/notes/porous-microchannels/01.jpg" width="1654" height="2339" loading="lazy" decoding="async" alt="Chinese and English abstracts, keywords and the engineering cooling problem."></a>
+            <figcaption id="caption-1">Page 1. Chinese and English abstracts, keywords and the engineering cooling problem.</figcaption>
+          </figure>
+          <figure id="page-2">
+            <a href="../assets/notes/porous-microchannels/02.jpg" aria-labelledby="caption-2"><img src="../assets/notes/porous-microchannels/02.jpg" width="2481" height="3508" loading="lazy" decoding="async" alt="Comparison of cooling approaches and introduction to porous microchannel heat sinks."></a>
+            <figcaption id="caption-2">Page 2. Comparison of cooling approaches and introduction to porous microchannel heat sinks.</figcaption>
+          </figure>
+          <figure id="page-3">
+            <a href="../assets/notes/porous-microchannels/03.jpg" aria-labelledby="caption-3"><img src="../assets/notes/porous-microchannels/03.jpg" width="1654" height="2339" loading="lazy" decoding="async" alt="Continuity, momentum and energy equations for the fluid and porous material."></a>
+            <figcaption id="caption-3">Page 3. Continuity, momentum and energy equations for the fluid and porous material.</figcaption>
+          </figure>
+          <figure id="page-4">
+            <a href="../assets/notes/porous-microchannels/04.jpg" aria-labelledby="caption-4"><img src="../assets/notes/porous-microchannels/04.jpg" width="3109" height="4397" loading="lazy" decoding="async" alt="Channel sketch, boundary conditions, water and particle properties, and definitions of PN, permeability and Reynolds number."></a>
+            <figcaption id="caption-4">Page 4. Channel sketch, boundary conditions, water and particle properties, and definitions of PN, permeability and Reynolds number.</figcaption>
+          </figure>
+          <figure id="page-5">
+            <a href="../assets/notes/porous-microchannels/05.jpg" aria-labelledby="caption-5"><img src="../assets/notes/porous-microchannels/05.jpg" width="2481" height="3520" loading="lazy" decoding="async" alt="Mesh, Fluent setup and numerical workflow, followed by the definitions of the model families."></a>
+            <figcaption id="caption-5">Page 5. Mesh, Fluent setup and numerical workflow, followed by the definitions of the model families.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Geometry families and reference cases <span>6–8</span></summary>
+        <div class="course-pages">
+          <figure id="page-6">
+            <a href="../assets/notes/porous-microchannels/06.jpg" aria-labelledby="caption-6"><img src="../assets/notes/porous-microchannels/06.jpg" width="2679" height="3789" loading="lazy" decoding="async" alt="Geometry diagrams for horizontal layers, transverse segments and inclined channels."></a>
+            <figcaption id="caption-6">Page 6. Geometry diagrams for horizontal layers, transverse segments and inclined channels.</figcaption>
+          </figure>
+          <figure id="page-7">
+            <a href="../assets/notes/porous-microchannels/07.jpg" aria-labelledby="caption-7"><img src="../assets/notes/porous-microchannels/07.jpg" width="2588" height="3661" loading="lazy" decoding="async" alt="Designs 5–10 and the reference comparison for channels filled only with particles A or B."></a>
+            <figcaption id="caption-7">Page 7. Designs 5–10 and the reference comparison for channels filled only with particles A or B.</figcaption>
+          </figure>
+          <figure id="page-8">
+            <a href="../assets/notes/porous-microchannels/08.jpg" aria-labelledby="caption-8"><img src="../assets/notes/porous-microchannels/08.jpg" width="3614" height="5110" loading="lazy" decoding="async" alt="Design 1 results. The plots and flow fields compare A, B and open-water arrangements."></a>
+            <figcaption id="caption-8">Page 8. Design 1 results. The plots and flow fields compare A, B and open-water arrangements.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Flow and heat-transfer results <span>9–13</span></summary>
+        <div class="course-pages">
+          <figure id="page-9">
+            <a href="../assets/notes/porous-microchannels/09.jpg" aria-labelledby="caption-9"><img src="../assets/notes/porous-microchannels/09.jpg" width="2167" height="3064" loading="lazy" decoding="async" alt="Designs 2 and 3. Plots and fields compare transverse segments with finer layers."></a>
+            <figcaption id="caption-9">Page 9. Designs 2 and 3. Plots and fields compare transverse segments with finer layers.</figcaption>
+          </figure>
+          <figure id="page-10">
+            <a href="../assets/notes/porous-microchannels/10.jpg" aria-labelledby="caption-10"><img src="../assets/notes/porous-microchannels/10.jpg" width="2183" height="3088" loading="lazy" decoding="async" alt="Design 4 and variants. The plots and contour fields compare inclined channels, material sequence and flow direction."></a>
+            <figcaption id="caption-10">Page 10. Design 4 and variants. The plots and contour fields compare inclined channels, material sequence and flow direction.</figcaption>
+          </figure>
+          <figure id="page-11">
+            <a href="../assets/notes/porous-microchannels/11.jpg" aria-labelledby="caption-11"><img src="../assets/notes/porous-microchannels/11.jpg" width="2481" height="3508" loading="lazy" decoding="async" alt="Design 5 in the original and reverse flow directions, followed by the stepped design 6."></a>
+            <figcaption id="caption-11">Page 11. Design 5 in the original and reverse flow directions, followed by the stepped design 6.</figcaption>
+          </figure>
+          <figure id="page-12">
+            <a href="../assets/notes/porous-microchannels/12.jpg" aria-labelledby="caption-12"><img src="../assets/notes/porous-microchannels/12.jpg" width="1820" height="2573" loading="lazy" decoding="async" alt="Design 6 fields, design 7 with reverse flow, and the design changes for families 8–10."></a>
+            <figcaption id="caption-12">Page 12. Design 6 fields, design 7 with reverse flow, and the design changes for families 8–10.</figcaption>
+          </figure>
+          <figure id="page-13">
+            <a href="../assets/notes/porous-microchannels/13.jpg" aria-labelledby="caption-13"><img src="../assets/notes/porous-microchannels/13.jpg" width="1820" height="2573" loading="lazy" decoding="async" alt="Families 8–10 and the Reynolds-number comparison for the leading arrangements and the baseline."></a>
+            <figcaption id="caption-13">Page 13. Families 8–10 and the Reynolds-number comparison for the leading arrangements and the baseline.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Conclusions and references <span>14–15</span></summary>
+        <div class="course-pages">
+          <figure id="page-14">
+            <a href="../assets/notes/porous-microchannels/14.jpg" aria-labelledby="caption-14"><img src="../assets/notes/porous-microchannels/14.jpg" width="1861" height="2631" loading="lazy" decoding="async" alt="Normalized performance over Reynolds number and conclusions on particle size, layering and inclination."></a>
+            <figcaption id="caption-14">Page 14. Normalized performance over Reynolds number and conclusions on particle size, layering and inclination.</figcaption>
+          </figure>
+          <figure id="page-15">
+            <a href="../assets/notes/porous-microchannels/15.jpg" aria-labelledby="caption-15"><img src="../assets/notes/porous-microchannels/15.jpg" width="1654" height="2339" loading="lazy" decoding="async" alt="Final discussion of geometry and heat transfer, followed by the report’s references."></a>
+            <figcaption id="caption-15">Page 15. Final discussion of geometry and heat transfer, followed by the report’s references.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>Yandong Jing</span><div><a href="../research-notes.html">Research notes</a><a href="../publications.html">Publications</a></div>
+  </footer>
+</body>
+</html>

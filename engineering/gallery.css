@@ -1,0 +1,12 @@
+.engineering-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 1.15rem;
+  align-items: start;
+  margin: 1.2rem 0 2.25rem;
+}
+.engineering-gallery .note-figure { margin: 0; }
+.engineering-gallery .note-figure img { width: 100%; height: auto; }
+@media (max-width: 40rem) {
+  .engineering-gallery { grid-template-columns: minmax(0, 1fr); }
+}

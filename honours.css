@@ -1,0 +1,55 @@
+.honours-page .page-title { max-width: 12em; }
+.certificate-help {
+  font-size: .94rem;
+  color: var(--muted);
+  margin: .9rem 0 0;
+}
+.certificate-section {
+  margin: clamp(2.7rem, 6vw, 6.2rem) 0;
+  scroll-margin-top: 1.4rem;
+}
+.certificate-section > h2 { margin: 0 0 1.1rem; }
+.certificate-record {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.45fr);
+  gap: clamp(1.3rem, 5vw, 6rem);
+  padding: clamp(1.6rem, 3.5vw, 3.7rem) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.certificate-copy h3 {
+  max-width: 19em;
+  margin: 0;
+  font-size: clamp(1.7rem, 2.65vw, 3rem);
+  font-weight: 450;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.certificate-copy > p:last-child { max-width: 46ch; }
+.certificate-scans {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.certificate-image {
+  display: grid;
+  place-items: center;
+  padding: clamp(.6rem, 1.25vw, 1.15rem);
+  background: #e1e3dc;
+  border-radius: .75rem;
+  cursor: zoom-in;
+}
+.certificate-image:hover { background: #d9dcd3; }
+.certificate-image img {
+  display: block;
+  max-height: 34rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 48rem) {
+  .certificate-record { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .certificate-copy > p:last-child { max-width: 62ch; margin-bottom: 0; }
+  .certificate-image img { max-height: 29rem; }
+}

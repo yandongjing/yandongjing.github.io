@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Original Fortran subroutine for a moving laser peening pressure field in Abaqus/Explicit.">
+  <title>Modelling laser peening with Abaqus VDLOAD — Yandong Jing</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../notes.css">
+  <script defer src="../visitor.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to research note</a>
+  <header class="site-header shell">
+    <a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">yj.</span><span>Yandong Jing</span></a>
+    <nav aria-label="Primary"><a href="../index.html" aria-current="location">Research</a><a href="../publications.html">Publications</a><a href="../profile.html">Profile</a></nav>
+  </header>
+  <main id="main" class="shell inner-page note-page">
+    <p class="eyebrow"><a href="../research-notes.html">Research notes</a> · <time datetime="2021-08-15">15 August 2021</time></p>
+    <h1 class="page-title">Modelling laser peening with Abaqus VDLOAD</h1>
+    <div class="note-content">
+      <p>I wrote this Fortran VDLOAD user subroutine for Abaqus/Explicit to represent a moving laser shock peening load. It describes the spot shape and spacing, pulse timing and pressure distribution so that I could vary the overlap and loading conditions when comparing experiments.</p>
+<h2>How the load moves</h2>
+<p>The spot travels along one row, then reverses direction on the next. For each material point, the routine calculates its distance from the current spot centre and applies a spatially weighted pressure during the pulse.</p>
+<p>The source below is the original 2021 listing. Its chained comparisons (such as <code>timea&lt;=time&lt;=timeb</code>) are not valid standard Fortran. The listing is preserved as a record of the model; a runnable implementation needs separate lower and upper bound checks.</p>
+<p><a class="text-link" href="../assets/notes/laser-peening-vdload/vdload.for" download>Download the original Fortran listing</a></p>
+<pre aria-label="Original VDLOAD source code" tabindex="0"><code>      subroutine vdload (
+C Read only (unmodifiable)variables -
+     1 nblock, ndim, stepTime, totalTime,
+     2 amplitude, curCoords, velocity, dirCos, jltyp, sname,
+C Write only (modifiable) variable -
+     1 value )
+C
+      include &#x27;vaba_param.inc&#x27;
+C
+      dimension curCoords(nblock,ndim), velocity(nblock,ndim),
+     1  dirCos(nblock,ndim,ndim), value(nblock)
+      character*80 sname
+
+C LSP parameters:pulse energy, pulse width, spot size, overlapping ratio
+      parameter(pw=9, d=2.d0,ol=5d-1)
+      parameter(stpx=3.d0,stpy=2.5d0,xn=7.d0,yn=6.d0,oneperiod=999d-9)
+C Shape of pulse laser：timea, timeb, timec, peak pressure
+      parameter(timea=0.d0,timeb=9d-9,timec=27d-9,pressure=6.6d3)
+C variable in calculation：1，2，3，0.5，pi
+      parameter(one=1.d0,two=2.d0,three=3.d0,half=5.d-1,pi=3.1415926d0)
+C variable in loops:point (Refers to the serial number of the impact point),ol(overlapping ratio)
+      integer ai,aj,ak,point
+      double precision al,ys,dp,increase,cx,cy,sx,sy
+C Variables about time:point number, start time, endtime, time of one period
+      double precision stime,etime,time
+C Variables about location:current x, current y, distance,setpoint x,setpoint y,x number,y number,pn
+      double precision distance,r
+C Variables about energy：uniformed pressure, energy density
+      double precision qp,ed
+      
+      increase=d*(1.d0-ol) 
+      dp=floor(totaltime/oneperiod)+one
+      point=int(dp)
+      r=d/2.0d0
+C aj represents the row number，ak refers to directions 1 left 0 right
+      aj=((point-1)/xn)+1
+      ak=mod(aj,2)
+      if(ak==1) then
+             al=-1.d0
+             sx=stpx
+      else
+             al=1.d0
+             sx=stpx-(xn-1)*increase
+      end if
+C x coordinate
+      sx=sx+al*increase*(point-1-(aj-1)*xn)
+c y coordinate
+      sy=stpy-increase*(aj-1)
+          
+      time=totaltime-(point-1)*oneperiod
+      do km=1,nblock
+          cx=curcoords(km,2)
+          cy=-one*curcoords(km,1)
+          distance=((cx-sx)**two+(cy-sy)**two)**half          
+          if((point&lt;=(xn*yn)).and.(timea&lt;=time&lt;=timec))then
+              if(timea&lt;=time&lt;=timeb)then
+                  qp=pressure*(time/timeb)
+              end if
+              if(timeb&lt;time&lt;=timec)then
+                  qp=pressure*(timec-time)/(timec-timeb)
+              end if
+          end if
+          if((time&gt;timec).or.(distance&gt;r))then
+              qp=0.d0
+          end if
+          value(km)=qp*exp(-(distance**two)/(two*r*r))    
+      end do
+      return
+      end
+</code></pre>
+<p>The <a href="laser-peening-waam-316l.html">wire-arc 316L project</a> shows how surface geometry affects the simulated strain distribution.</p>
+      <p class="note-credit">Adapted from <a href="https://github.com/yandongjing/yandongjing.github.io/blob/f487bd54c68e5f3cdfffd71e2c31c6d423100461/2021/08/15/VDLOAD-of-LSP/index.html">Yandong Jing’s 2021 research note</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </div>
+  </main>
+  <footer class="site-footer shell"><span>Yandong Jing</span><div><a href="../research-notes.html">Research notes</a> <a href="../publications.html">Publications</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+.course-note .case-figure {
+  align-self: start;
+}
+
+.course-note .case-figure a,
+.course-pages a {
+  display: block;
+  width: fit-content;
+}
+
+.course-note .case-figure img {
+  width: auto;
+  max-height: 42rem;
+  border-radius: .35rem;
+}
+
+.course-archive {
+  border-block: 1px solid var(--line);
+  padding-block: 2rem 0;
+}
+
+.course-archive > h2 {
+  margin-block: 0 .7rem;
+}
+
+.course-archive > p {
+  max-width: 64ch;
+  margin: 0 0 1.5rem;
+}
+
+.course-archive details {
+  border-top: 1px solid var(--light-line);
+}
+
+.course-archive summary {
+  padding-block: 1rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.course-archive summary span {
+  margin-inline-start: .4rem;
+  font-size: .9rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.course-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 2rem 1.5rem;
+  padding-block: .25rem 2rem;
+}
+
+.course-pages img {
+  width: 100%;
+  border: 1px solid var(--light-line);
+}
+
+.course-pages figcaption {
+  max-width: 65ch;
+}

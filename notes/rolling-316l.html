@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How much of a steel strip recrystallizes as it passes through two rolls? For a course at Xi’an Jiaotong University, I built a three-dimensional FORGE model and compared two ways of treating heat loss.">
+  <title>Recrystallization in hot-rolled 316L stainless steel — Yandong Jing</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="courses.css">
+  <script defer src="../visitor.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to research note</a>
+  <header class="site-header shell">
+    <a class="brand" href="../index.html"><span class="monogram" aria-hidden="true">yj.</span><span>Yandong Jing</span></a>
+    <nav aria-label="Primary"><a href="../index.html" aria-current="page">Research</a><a href="../publications.html">Publications</a><a href="../profile.html">Profile</a></nav>
+  </header>
+  <main class="shell inner-page case-page course-note" id="main">
+    <p class="eyebrow">Metal Plastic Forming Simulation Technology · May–June 2020</p>
+    <h1 class="page-title">Recrystallization in hot-rolled 316L stainless steel</h1>
+    <p class="case-intro">How much of a steel strip recrystallizes as it passes through two rolls? For a course at Xi’an Jiaotong University, I built a three-dimensional FORGE model and compared two ways of treating heat loss.</p>
+    <a class="text-link" href="../research-notes.html">All research notes</a>
+    <section class="case-section" aria-labelledby="methods">
+      <div>
+        <h2 id="methods">Setting up the rolling pass</h2>
+        <p>I modelled a 10 mm long, 0.9 mm thick 316L billet between 60 mm diameter rolls turning at 1 rpm. The small specimen had a high surface area for its volume, so rapid cooling could change the result of an otherwise identical rolling pass.</p>
+        <p>I fitted a simplified Spittel flow-stress model to experimental data and configured separate material laws for dynamic recrystallization during deformation, static recrystallization and grain growth. The outputs included each recrystallized fraction and a grain-size profile along the strip.</p>
+      </div>
+      <figure class="case-figure">
+        <a href="../assets/notes/rolling-316l/21.jpg"><img src="../assets/notes/rolling-316l/21.jpg" width="640" height="480" alt="Two sets of four curves give total recrystallized fraction versus distance along the strip under normal and adiabatic conditions."></a>
+        <figcaption>Slide 21. The normal heat-transfer runs are on the left and the adiabatic runs on the right. Each panel has its own vertical scale. Distance along the billet is in millimetres.</figcaption>
+      </figure>
+    </section>
+    <section class="case-section" aria-labelledby="results">
+      <h2 id="results">Changing temperature and deformation</h2>
+      <div>
+        <p>I held the deformation setting at 0.5 and ran the same pass at 900, 1000, 1100 and 1200 °C. At each starting temperature, case A allowed normal heat transfer and case B was adiabatic. A second series kept the adiabatic temperature at 1000 °C and changed the deformation setting from 0.3 to 0.9 in steps of 0.1.</p>
+        <p>In the model with heat loss, the billet cooled rapidly and dynamic recrystallization was suppressed. Preventing heat loss allowed dynamic recrystallization to compete with recovery. At 1100 °C the predicted grain diameter was smaller than at 1200 °C.</p>
+        <p>At fixed temperature, increasing deformation generally increased the recrystallized fraction and reduced grain size. Most runs maintained stable rolling. The failed runs are retained in the slides below so the limits of the setup are visible.</p>
+      </div>
+    </section>
+    <section class="course-archive" aria-labelledby="source">
+      <h2 id="source">Original presentation</h2>
+      <p>The 28 slides include the material equations, simulation settings, results and unsuccessful runs. Open a slide image to inspect it at its original 640 × 480 resolution.</p>
+      <details>
+        <summary>Rolling theory and the finite-element model <span>1–7</span></summary>
+        <div class="course-pages">
+          <figure id="page-1">
+            <a href="../assets/notes/rolling-316l/01.jpg" aria-labelledby="caption-1"><img src="../assets/notes/rolling-316l/01.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Course presentation by Yandong Jing, School of Mechanical Engineering, Xi’an Jiaotong University, June 2020."></a>
+            <figcaption id="caption-1">Slide 1. Course presentation by Yandong Jing, School of Mechanical Engineering, Xi’an Jiaotong University, June 2020.</figcaption>
+          </figure>
+          <figure id="page-2">
+            <a href="../assets/notes/rolling-316l/02.jpg" aria-labelledby="caption-2"><img src="../assets/notes/rolling-316l/02.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Diagrams relate the friction angle and bite angle to entry and stable rolling."></a>
+            <figcaption id="caption-2">Slide 2. Diagrams relate the friction angle and bite angle to entry and stable rolling.</figcaption>
+          </figure>
+          <figure id="page-3">
+            <a href="../assets/notes/rolling-316l/03.jpg" aria-labelledby="caption-3"><img src="../assets/notes/rolling-316l/03.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Sequence of deformation, recovery and recrystallization around the two rolls."></a>
+            <figcaption id="caption-3">Slide 3. Sequence of deformation, recovery and recrystallization around the two rolls.</figcaption>
+          </figure>
+          <figure id="page-4">
+            <a href="../assets/notes/rolling-316l/04.jpg" aria-labelledby="caption-4"><img src="../assets/notes/rolling-316l/04.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Project objectives and example rolled microstructures."></a>
+            <figcaption id="caption-4">Slide 4. Project objectives and example rolled microstructures.</figcaption>
+          </figure>
+          <figure id="page-5">
+            <a href="../assets/notes/rolling-316l/05.jpg" aria-labelledby="caption-5"><img src="../assets/notes/rolling-316l/05.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Geometry and meshes for the billet and rolls, with node and element counts."></a>
+            <figcaption id="caption-5">Slide 5. Geometry and meshes for the billet and rolls, with node and element counts.</figcaption>
+          </figure>
+          <figure id="page-6">
+            <a href="../assets/notes/rolling-316l/06.jpg" aria-labelledby="caption-6"><img src="../assets/notes/rolling-316l/06.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Billet dimensions, roll dimensions, rotation speed and friction setting."></a>
+            <figcaption id="caption-6">Slide 6. Billet dimensions, roll dimensions, rotation speed and friction setting.</figcaption>
+          </figure>
+          <figure id="page-7">
+            <a href="../assets/notes/rolling-316l/07.jpg" aria-labelledby="caption-7"><img src="../assets/notes/rolling-316l/07.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Surface-to-volume ratios of small and large billets illustrate why the smaller model cools quickly."></a>
+            <figcaption id="caption-7">Slide 7. Surface-to-volume ratios of small and large billets illustrate why the smaller model cools quickly.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Material laws and the test matrix <span>8–14</span></summary>
+        <div class="course-pages">
+          <figure id="page-8">
+            <a href="../assets/notes/rolling-316l/08.jpg" aria-labelledby="caption-8"><img src="../assets/notes/rolling-316l/08.jpg" width="640" height="480" loading="lazy" decoding="async" alt="316L stainless steel and its alloy composition."></a>
+            <figcaption id="caption-8">Slide 8. 316L stainless steel and its alloy composition.</figcaption>
+          </figure>
+          <figure id="page-9">
+            <a href="../assets/notes/rolling-316l/09.jpg" aria-labelledby="caption-9"><img src="../assets/notes/rolling-316l/09.jpg" width="640" height="480" loading="lazy" decoding="async" alt="The Spittel constitutive equation, its simplified form and the regression used to obtain flow stress."></a>
+            <figcaption id="caption-9">Slide 9. The Spittel constitutive equation, its simplified form and the regression used to obtain flow stress.</figcaption>
+          </figure>
+          <figure id="page-10">
+            <a href="../assets/notes/rolling-316l/10.jpg" aria-labelledby="caption-10"><img src="../assets/notes/rolling-316l/10.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Dynamic recrystallization equations for critical strain, kinetics and grain size."></a>
+            <figcaption id="caption-10">Slide 10. Dynamic recrystallization equations for critical strain, kinetics and grain size.</figcaption>
+          </figure>
+          <figure id="page-11">
+            <a href="../assets/notes/rolling-316l/11.jpg" aria-labelledby="caption-11"><img src="../assets/notes/rolling-316l/11.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Static recrystallization and grain-growth equations."></a>
+            <figcaption id="caption-11">Slide 11. Static recrystallization and grain-growth equations.</figcaption>
+          </figure>
+          <figure id="page-12">
+            <a href="../assets/notes/rolling-316l/12.jpg" aria-labelledby="caption-12"><img src="../assets/notes/rolling-316l/12.jpg" width="640" height="480" loading="lazy" decoding="async" alt="FORGE material inputs for initial grain size, grain growth and static recrystallization."></a>
+            <figcaption id="caption-12">Slide 12. FORGE material inputs for initial grain size, grain growth and static recrystallization.</figcaption>
+          </figure>
+          <figure id="page-13">
+            <a href="../assets/notes/rolling-316l/13.jpg" aria-labelledby="caption-13"><img src="../assets/notes/rolling-316l/13.jpg" width="640" height="480" loading="lazy" decoding="async" alt="FORGE material inputs for peak strain and dynamic grain formation."></a>
+            <figcaption id="caption-13">Slide 13. FORGE material inputs for peak strain and dynamic grain formation.</figcaption>
+          </figure>
+          <figure id="page-14">
+            <a href="../assets/notes/rolling-316l/14.jpg" aria-labelledby="caption-14"><img src="../assets/notes/rolling-316l/14.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Eight temperature/heat-transfer combinations and seven deformation settings in the test matrix."></a>
+            <figcaption id="caption-14">Slide 14. Eight temperature/heat-transfer combinations and seven deformation settings in the test matrix.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Temperature and heat-transfer comparisons <span>15–22</span></summary>
+        <div class="course-pages">
+          <figure id="page-15">
+            <a href="../assets/notes/rolling-316l/15.jpg" aria-labelledby="caption-15"><img src="../assets/notes/rolling-316l/15.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Temperature histories at 1200 °C with normal heat transfer (a) and adiabatic conditions (b)."></a>
+            <figcaption id="caption-15">Slide 15. Temperature histories at 1200 °C with normal heat transfer (a) and adiabatic conditions (b).</figcaption>
+          </figure>
+          <figure id="page-16">
+            <a href="../assets/notes/rolling-316l/16.jpg" aria-labelledby="caption-16"><img src="../assets/notes/rolling-316l/16.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Dynamic recrystallization under normal heat transfer, with a close-up of the meshed billet."></a>
+            <figcaption id="caption-16">Slide 16. Dynamic recrystallization under normal heat transfer, with a close-up of the meshed billet.</figcaption>
+          </figure>
+          <figure id="page-17">
+            <a href="../assets/notes/rolling-316l/17.jpg" aria-labelledby="caption-17"><img src="../assets/notes/rolling-316l/17.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Dynamic recrystallization under adiabatic conditions at each of the four starting temperatures."></a>
+            <figcaption id="caption-17">Slide 17. Dynamic recrystallization under adiabatic conditions at each of the four starting temperatures.</figcaption>
+          </figure>
+          <figure id="page-18">
+            <a href="../assets/notes/rolling-316l/18.jpg" aria-labelledby="caption-18"><img src="../assets/notes/rolling-316l/18.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Maps of total recrystallized fraction for the four temperatures and both thermal conditions."></a>
+            <figcaption id="caption-18">Slide 18. Maps of total recrystallized fraction for the four temperatures and both thermal conditions.</figcaption>
+          </figure>
+          <figure id="page-19">
+            <a href="../assets/notes/rolling-316l/19.jpg" aria-labelledby="caption-19"><img src="../assets/notes/rolling-316l/19.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Maps of dynamic recrystallized fraction for the same eight cases."></a>
+            <figcaption id="caption-19">Slide 19. Maps of dynamic recrystallized fraction for the same eight cases.</figcaption>
+          </figure>
+          <figure id="page-20">
+            <a href="../assets/notes/rolling-316l/20.jpg" aria-labelledby="caption-20"><img src="../assets/notes/rolling-316l/20.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Maps of static recrystallized fraction for the same eight cases."></a>
+            <figcaption id="caption-20">Slide 20. Maps of static recrystallized fraction for the same eight cases.</figcaption>
+          </figure>
+          <figure id="page-21">
+            <a href="../assets/notes/rolling-316l/21.jpg" aria-labelledby="caption-21"><img src="../assets/notes/rolling-316l/21.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Total recrystallized fraction versus distance along the strip. The normal and adiabatic panels use different vertical scales."></a>
+            <figcaption id="caption-21">Slide 21. Total recrystallized fraction versus distance along the strip. The normal and adiabatic panels use different vertical scales.</figcaption>
+          </figure>
+          <figure id="page-22">
+            <a href="../assets/notes/rolling-316l/22.jpg" aria-labelledby="caption-22"><img src="../assets/notes/rolling-316l/22.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Average ASTM grain-size output versus distance for the eight thermal cases."></a>
+            <figcaption id="caption-22">Slide 22. Average ASTM grain-size output versus distance for the eight thermal cases.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Deformation sweep, failed runs and conclusions <span>23–28</span></summary>
+        <div class="course-pages">
+          <figure id="page-23">
+            <a href="../assets/notes/rolling-316l/23.jpg" aria-labelledby="caption-23"><img src="../assets/notes/rolling-316l/23.jpg" width="640" height="480" loading="lazy" decoding="async" alt="FORGE contours for the deformation sweep. Each panel identifies its deformation setting."></a>
+            <figcaption id="caption-23">Slide 23. FORGE contours for the deformation sweep. Each panel identifies its deformation setting.</figcaption>
+          </figure>
+          <figure id="page-24">
+            <a href="../assets/notes/rolling-316l/24.jpg" aria-labelledby="caption-24"><img src="../assets/notes/rolling-316l/24.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Grain-size profiles along the strip at 1000 °C under adiabatic conditions."></a>
+            <figcaption id="caption-24">Slide 24. Grain-size profiles along the strip at 1000 °C under adiabatic conditions.</figcaption>
+          </figure>
+          <figure id="page-25">
+            <a href="../assets/notes/rolling-316l/25.jpg" aria-labelledby="caption-25"><img src="../assets/notes/rolling-316l/25.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Total recrystallized fraction versus distance at the different deformation settings."></a>
+            <figcaption id="caption-25">Slide 25. Total recrystallized fraction versus distance at the different deformation settings.</figcaption>
+          </figure>
+          <figure id="page-26">
+            <a href="../assets/notes/rolling-316l/26.jpg" aria-labelledby="caption-26"><img src="../assets/notes/rolling-316l/26.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Examples of unsuccessful billet and roll configurations from model setup."></a>
+            <figcaption id="caption-26">Slide 26. Examples of unsuccessful billet and roll configurations from model setup.</figcaption>
+          </figure>
+          <figure id="page-27">
+            <a href="../assets/notes/rolling-316l/27.jpg" aria-labelledby="caption-27"><img src="../assets/notes/rolling-316l/27.jpg" width="640" height="480" loading="lazy" decoding="async" alt="The original conclusions on stable rolling, heat loss, dynamic recrystallization and grain size."></a>
+            <figcaption id="caption-27">Slide 27. The original conclusions on stable rolling, heat loss, dynamic recrystallization and grain size.</figcaption>
+          </figure>
+          <figure id="page-28">
+            <a href="../assets/notes/rolling-316l/28.jpg" aria-labelledby="caption-28"><img src="../assets/notes/rolling-316l/28.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Closing slide of the original presentation."></a>
+            <figcaption id="caption-28">Slide 28. Closing slide of the original presentation.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>Yandong Jing</span><div><a href="../research-notes.html">Research notes</a><a href="../publications.html">Publications</a></div>
+  </footer>
+</body>
+</html>

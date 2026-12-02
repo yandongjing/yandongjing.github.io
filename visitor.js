@@ -1,4 +1,10 @@
 (() => {
+  if (location.protocol === 'http:' && ['yan-dong.top', 'www.yan-dong.top'].includes(location.hostname)) {
+    const secure = new URL(location.href);
+    secure.protocol = 'https:';
+    location.replace(secure.href);
+    return;
+  }
   if (!['http:', 'https:'].includes(location.protocol) || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
   const base = new URL('.', document.currentScript.src);
   if (base.origin !== location.origin || !location.pathname.startsWith(base.pathname) || !crypto.randomUUID) return;

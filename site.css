@@ -111,9 +111,8 @@ figcaption { font-size: .82rem; line-height: 1.5; letter-spacing: -.012em; color
 .inner-page { padding-block: clamp(3rem, 6vw, 6.5rem) 5rem; }
 .page-title { font-size: clamp(3.2rem, 7.4vw, 7.5rem); line-height: .99; font-weight: 430; letter-spacing: -.075em; margin: 0 0 2rem; }
 .profile-intro {
-  position: relative;
-  inset-inline-start: clamp(0rem, calc(6.25vw - 2.25rem), 3.5rem);
-  margin: 2.5rem 0 4rem;
+  max-inline-size: 64.5rem;
+  margin: 2.5rem auto 4rem;
   display: grid;
   grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
   align-items: center;
@@ -156,7 +155,7 @@ figcaption { font-size: .82rem; line-height: 1.5; letter-spacing: -.012em; color
   .section-line { padding-block: .66rem; }
   .section-line h2, .section-line a { font-size: .88rem; }
   .working-paper, .profile-intro, .timeline-row { grid-template-columns: 1fr; gap: 1rem; }
-  .profile-portrait { max-width: 10rem; }
+  .profile-portrait { max-width: 10rem; justify-self: center; }
   .timeline-row { gap: .45rem; }
   .eyebrow { margin-bottom: .7rem; }
   .gallery figcaption { padding-right: 0; margin-right: 0; }
